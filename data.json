@@ -1,0 +1,43 @@
+{
+  "period": "Pemantauan Berkala (Server)",
+  "updatedAt": "2026-12-06T10:24:00+07:00",
+  "defaultCommissionPct": 10,
+  "products": [
+    {
+      "name": "Lampu Kerja LED Lipat USB",
+      "category": "Penerangan & Kerja",
+      "price": 85000,
+      "revenue": 12750000
+    },
+    {
+      "name": "Botol Minum Insulated 750ml",
+      "category": "Perlengkapan Harian",
+      "price": 120000,
+      "revenue": 18000000
+    },
+    {
+      "name": "Organizer Kabel & Charger Pouch",
+      "category": "Aksesori Perangkat",
+      "price": 65000,
+      "revenue": 9750000
+    },
+    {
+      "name": "Headlamp Sensor Gerak Outdoor",
+      "category": "Perlengkapan Outdoor",
+      "price": 145000,
+      "revenue": 15950000
+    },
+    {
+      "name": "Matras Lipat Ringkas Anti-Air",
+      "category": "Perlengkapan Outdoor",
+      "price": 195000,
+      "revenue": 13650000
+    },
+    {
+      "name": "Stand HP Meja Lipat Aluminium",
+      "category": "Aksesori Perangkat",
+      "price": 75000,
+      "revenue": 8250000
+    }
+  ]
+}
