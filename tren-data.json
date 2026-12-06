@@ -1,0 +1,67 @@
+{
+  "period": "TikTok Shop (7 Hari - Server)",
+  "updatedAt": "2026-12-06T10:00:00+07:00",
+  "defaultCommissionPct": 10,
+  "products": [
+    {
+      "name": "BUKU PATEN LOLOS TES CPNS 2027",
+      "category": "Buku CPNS & Tes",
+      "price": 140700,
+      "revenue": 451900000
+    },
+    {
+      "name": "Safwan x AmalQu Wakaf Al Quran",
+      "category": "Buku Doa & Agama",
+      "price": 65400,
+      "revenue": 381000000
+    },
+    {
+      "name": "DAHSYATNYA SHALAT TAHAJUD, DHUHA DAN HAJAT",
+      "category": "Buku Doa & Agama",
+      "price": 43200,
+      "revenue": 289000000
+    },
+    {
+      "name": "Norris Book English Classics Combo 99k",
+      "category": "Buku Edukasi & Bahasa",
+      "price": 45300,
+      "revenue": 256300000
+    },
+    {
+      "name": "BUKU PATEN TES CPNS CAT 2027",
+      "category": "Buku CPNS & Tes",
+      "price": 148100,
+      "revenue": 250700000
+    },
+    {
+      "name": "Doa & Tirakat Ibu Untuk Anak & Keluarga",
+      "category": "Buku Doa & Agama",
+      "price": 18000,
+      "revenue": 246900000
+    },
+    {
+      "name": "Paket Bundling Detox Diri + Zona 1/3 Malam",
+      "category": "Pengembangan Diri",
+      "price": 272000,
+      "revenue": 235000000
+    },
+    {
+      "name": "BUKU BIDIK LOLOS CPNS 2027-2028",
+      "category": "Buku CPNS & Tes",
+      "price": 120600,
+      "revenue": 217400000
+    },
+    {
+      "name": "Dahsyatnya Doa Ibu (Pustaka Iltizam)",
+      "category": "Buku Doa & Agama",
+      "price": 34500,
+      "revenue": 200500000
+    },
+    {
+      "name": "Food & Life Balancing Ala Nabi",
+      "category": "Pengembangan Diri",
+      "price": 79700,
+      "revenue": 198400000
+    }
+  ]
+}
