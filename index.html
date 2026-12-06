@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisa Tren Produk & Peluang Affiliate per Kategori</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body { background: #ffffff !important; color: #000000 !important; font-size: 10pt !important; }
+      .no-print { display: none !important; }
+      .print-only-block { display: block !important; }
+      .print-card { background: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+      .main-grid { display: block !important; }
+      .main-grid > section { margin-bottom: 12px !important; break-inside: avoid; }
+    }
+    .print-only-block { display: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+    <!-- Header -->
+    <header class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 mb-5 shadow-sm flex items-start justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-2 no-print">
+          Riset Pasar &amp; Affiliate Intelligence
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Analisa Tren Produk Berdasarkan Kategori</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Kelompokkan data penjualan produk berdasarkan kategori, hitung estimasi unit terjual &amp; potensi komisi, serta tentukan prioritas konten.
+        </p>
+        <p id="printTimestamp" class="print-only-block text-xs text-slate-700 mt-2"></p>
+      </div>
+
+      <button
+        id="themeToggle"
+        type="button"
+        class="no-print shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer"
+      >
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Mode Gelap</span>
+      </button>
+    </header>
+
+    <!-- Action Bar -->
+    <div class="no-print flex flex-wrap items-center gap-2.5 mb-5">
+      <button id="btnAnalyze" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition cursor-pointer">
+        Analisa Data
+      </button>
+      <button id="btnSample" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+        Muat Data Contoh
+      </button>
+      <button id="btnCopy" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 dark:bg-slate-200 dark:hover:bg-white text-white dark:text-slate-900 transition cursor-pointer">
+        Salin Ringkasan
+      </button>
+      <button id="btnPrint" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
+        Cetak / Simpan PDF
+      </button>
+      <button id="btnReset" type="button" class="w-full sm:w-auto sm:ml-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 transition cursor-pointer">
+        Reset
+      </button>
+    </div>
+
+    <div id="statusBanner" class="no-print hidden mb-5 px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800"></div>
+
+    <main class="main-grid grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Input Section (5 cols) -->
+      <section class="no-print lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-base font-bold pb-2 border-b border-slate-200 dark:border-slate-800">
+          1. Input Data Produk &amp; Parameter Komisi
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="periodLabel" class="block text-xs font-medium mb-1">Periode / Platform</label>
+            <input id="periodLabel" type="text" value="TikTok Shop (7 Hari)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="commissionPct" class="block text-xs font-medium mb-1">Asumsi Komisi (%)</label>
+            <input id="commissionPct" type="text" inputmode="decimal" value="10" placeholder="10" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="filterCategory" class="block text-xs font-medium mb-1">Filter Tampilan Kategori</label>
+          <select id="filterCategory" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="rawDataInput" class="block text-xs font-medium">Daftar Produk (1 baris = 1 produk)</label>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
+            Format tiap baris: <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Nama Produk | Kategori | Harga | Omzet</code><br/>
+            Mendukung singkatan angka seperti <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">140,7 rb</code> atau <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">451,9 jt</code>.
+          </p>
+          <textarea
+            id="rawDataInput"
+            rows="11"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Output & Analytics Section (7 cols) -->
+      <section class="lg:col-span-7 space-y-5">
+        <!-- KPI Cards -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base font-bold">2. Ringkasan Performa (<span id="outPeriodTitle">TikTok Shop</span>)</h2>
+            <span id="outActiveFilterBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Semua Kategori</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Total Omzet Pasar</div>
+              <div id="kpiRevenue" class="text-base sm:text-lg font-bold mt-1">Rp0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+              <div class="text-[11px] text-amber-800 dark:text-amber-300">Potensi Pool Komisi</div>
+              <div id="kpiCommission" class="text-base sm:text-lg font-bold text-amber-700 dark:text-amber-300 mt-1">Rp0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Est. Volume Terjual</div>
+              <div id="kpiUnits" class="text-base sm:text-lg font-bold mt-1">0 unit</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Rata-rata Harga</div>
+              <div id="kpiAvgPrice" class="text-base sm:text-lg font-bold mt-1">Rp0</div>
+            </div>
+          </div>
+
+          <!-- Visual Bar Comparison per Category -->
+          <div class="mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+              Pangsa Pasar &amp; Peringkat per Kategori
+            </h3>
+            <div id="categoryBars" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Product Ranking Table -->
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <h2 class="text-base font-bold mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+            3. Peringkat Produk &amp; Estimasi Unit Terjual
+          </h2>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
+                <tr>
+                  <th class="text-left px-3 py-2.5">Produk</th>
+                  <th class="text-left px-3 py-2.5">Kategori</th>
+                  <th class="text-right px-3 py-2.5">Harga</th>
+                  <th class="text-right px-3 py-2.5">Omzet</th>
+                  <th class="text-right px-3 py-2.5">Est. Terjual</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const THEME_KEY = 'trend_analyzer_theme_v1';
+
+    const SAMPLE_DATA = [
+      'BUKU PATEN LOLOS TES CPNS 2027 | Buku CPNS & Tes | 140,7 rb | 451,9 jt',
+      'Safwan x AmalQu Wakaf Al Quran | Buku Doa & Agama | 65,4 rb | 381,0 jt',
+      'DAHSYATNYA SHALAT TAHAJUD, DHUHA DAN HAJAT | Buku Doa & Agama | 43,2 rb | 289,0 jt',
+      'Norris Book English Classics Combo 99k | Buku Edukasi & Bahasa | 45,3 rb | 256,3 jt',
+      'BUKU PATEN TES CPNS CAT 2027 | Buku CPNS & Tes | 148,1 rb | 250,7 jt',
+      'Doa & Tirakat Ibu Untuk Anak & Keluarga | Buku Doa & Agama | 18,0 rb | 246,9 jt',
+      'Paket Bundling Detox Diri + Zona 1/3 Malam | Pengembangan Diri | 272,0 rb | 235,0 jt',
+      'BUKU BIDIK LOLOS CPNS 2027-2028 | Buku CPNS & Tes | 120,6 rb | 217,4 jt',
+      'Dahsyatnya Doa Ibu (Pustaka Iltizam) | Buku Doa & Agama | 34,5 rb | 200,5 jt',
+      'Food & Life Balancing Ala Nabi | Pengembangan Diri | 79,7 rb | 198,4 jt'
+    ].join('\n');
+
+    function parseIndonesianMoney(raw) {
+      if (!raw) return 0;
+      let str = String(raw).toLowerCase().replace(/rp/g, '').trim();
+      let multiplier = 1;
+      if (str.includes('m')) {
+        multiplier = 1_000_000_000;
+        str = str.replace(/m/g, '');
+      } else if (str.includes('jt')) {
+        multiplier = 1_000_000;
+        str = str.replace(/jt/g, '');
+      } else if (str.includes('rb') || str.includes('k')) {
+        multiplier = 1_000;
+        str = str.replace(/rb|k/g, '');
+      }
+      str = str.trim().replace(/\s+/g, '');
+      // Jika format ribuan tanpa satuan (misal 140.000), hapus titik ribuan bila tidak ada koma
+      if (str.includes('.') && str.includes(',')) {
+        str = str.replace(/\./g, '').replace(',', '.');
+      } else if (str.includes(',')) {
+        str = str.replace(',', '.');
+      }
+      const num = Number(str);
+      return Number.isFinite(num) ? num * multiplier : 0;
+    }
+
+    function parseDecimal(val) {
+      if (val === null || val === undefined) return 0;
+      const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned) return 0;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatCompactRupiah(val) {
+      if (val >= 1_000_000_000) return `Rp${(val / 1_000_000_000).toFixed(2).replace('.', ',')} M`;
+      if (val >= 1_000_000) return `Rp${(val / 1_000_000).toFixed(1).replace('.', ',')} jt`;
+      if (val >= 1_000) return `Rp${(val / 1_000).toFixed(1).replace('.', ',')} rb`;
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
+    }
+
+    function formatNumber(val) {
+      return new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.round(val));
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function showBanner(msg) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function parseRows() {
+      const lines = document.getElementById('rawDataInput').value.split('\n');
+      const records = [];
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const parts = trimmed.split('|').map(p => p.trim());
+        if (parts.length < 4) return;
+        const name = parts[0] || 'Produk Tanpa Nama';
+        const category = parts[1] || 'Umum';
+        const price = parseIndonesianMoney(parts[2]);
+        const revenue = parseIndonesianMoney(parts[3]);
+        const estUnits = price > 0 ? Math.round(revenue / price) : 0;
+        records.push({ name, category, price, revenue, estUnits });
+      });
+      return records;
+    }
+
+    function syncCategoryDropdown(records) {
+      const select = document.getElementById('filterCategory');
+      const currentVal = select.value;
+      const categories = [...new Set(records.map(r => r.category))];
+      select.innerHTML = `<option value="ALL">Semua Kategori (${categories.length})</option>`;
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
+      if (categories.includes(currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'ALL';
+      }
+    }
+
+    function runAnalysis() {
+      const allRecords = parseRows();
+      syncCategoryDropdown(allRecords);
+
+      const selectedCat = document.getElementById('filterCategory').value;
+      const period = document.getElementById('periodLabel').value.trim() || 'Periode Riset';
+      const commPct = Math.max(0, parseDecimal(document.getElementById('commissionPct').value));
+
+      document.getElementById('outPeriodTitle').textContent = period;
+      document.getElementById('outActiveFilterBadge').textContent = selectedCat === 'ALL' ? 'Semua Kategori' : selectedCat;
+
+      // Aggregate per category from allRecords
+      const catMap = {};
+      allRecords.forEach(r => {
+        if (!catMap[r.category]) {
+          catMap[r.category] = { category: r.category, revenue: 0, units: 0, count: 0 };
+        }
+        catMap[r.category].revenue += r.revenue;
+        catMap[r.category].units += r.estUnits;
+        catMap[r.category].count += 1;
+      });
+      const catList = Object.values(catMap).sort((a, b) => b.revenue - a.revenue);
+      const totalAllRevenue = catList.reduce((sum, c) => sum + c.revenue, 0);
+
+      // Filtered records for KPI & Table
+      const filtered = selectedCat === 'ALL'
+        ? [...allRecords].sort((a, b) => b.revenue - a.revenue)
+        : allRecords.filter(r => r.category === selectedCat).sort((a, b) => b.revenue - a.revenue);
+
+      const totalRev = filtered.reduce((s, r) => s + r.revenue, 0);
+      const totalUnits = filtered.reduce((s, r) => s + r.estUnits, 0);
+      const avgPrice = filtered.length > 0 ? filtered.reduce((s, r) => s + r.price, 0) / filtered.length : 0;
+      const totalCommission = totalRev * (commPct / 100);
+
+      document.getElementById('kpiRevenue').textContent = formatCompactRupiah(totalRev);
+      document.getElementById('kpiCommission').textContent = formatCompactRupiah(totalCommission);
+      document.getElementById('kpiUnits').textContent = `${formatNumber(totalUnits)} unit`;
+      document.getElementById('kpiAvgPrice').textContent = formatCompactRupiah(avgPrice);
+
+      // Render category progress bars
+      const barsContainer = document.getElementById('categoryBars');
+      barsContainer.innerHTML = '';
+      if (catList.length === 0) {
+        barsContainer.innerHTML = `<p class="text-xs text-slate-500">Belum ada data valid. Pastikan tiap baris mengikuti format: Nama | Kategori | Harga | Omzet.</p>`;
+      } else {
+        catList.forEach(c => {
+          const sharePct = totalAllRevenue > 0 ? (c.revenue / totalAllRevenue) * 100 : 0;
+          const isHighlighted = selectedCat === 'ALL' || selectedCat === c.category;
+          const div = document.createElement('div');
+          div.className = isHighlighted ? 'opacity-100' : 'opacity-45';
+          div.innerHTML = `
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <span class="font-semibold">${c.category} <span class="text-xs font-normal text-slate-500">(${c.count} produk • ~${formatNumber(c.units)} unit)</span></span>
+              <span class="font-bold">${formatCompactRupiah(c.revenue)} (${sharePct.toFixed(1).replace('.', ',')}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-amber-500" style="width: ${Math.max(3, sharePct)}%"></div>
+            </div>
+          `;
+          barsContainer.appendChild(div);
+        });
+      }
+
+      // Render product table
+      const tbody = document.getElementById('productTableBody');
+      tbody.innerHTML = '';
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-3 py-2.5 font-medium">${item.name}</td>
+          <td class="px-3 py-2.5 text-slate-600 dark:text-slate-400">${item.category}</td>
+          <td class="px-3 py-2.5 text-right">${formatCompactRupiah(item.price)}</td>
+          <td class="px-3 py-2.5 text-right font-semibold">${formatCompactRupiah(item.revenue)}</td>
+          <td class="px-3 py-2.5 text-right font-semibold text-amber-700 dark:text-amber-300">~${formatNumber(item.estUnits)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      return { period, selectedCat, totalRev, totalCommission, totalUnits, avgPrice, catList, filtered };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let saved = 'light';
+      try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+      applyTheme(saved);
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+      });
+
+      document.getElementById('rawDataInput').value = SAMPLE_DATA;
+      document.getElementById('btnAnalyze').addEventListener('click', () => {
+        runAnalysis();
+        showBanner('Analisa tren diperbarui.');
+      });
+      document.getElementById('btnSample').addEventListener('click', () => {
+        document.getElementById('rawDataInput').value = SAMPLE_DATA;
+        runAnalysis();
+        showBanner('Data contoh berhasil dimuat.');
+      });
+      document.getElementById('filterCategory').addEventListener('change', runAnalysis);
+      document.getElementById('commissionPct').addEventListener('input', runAnalysis);
+      document.getElementById('periodLabel').addEventListener('input', runAnalysis);
+
+      document.getElementById('btnCopy').addEventListener('click', async () => {
+        const res = runAnalysis();
+        const catLines = res.catList.map((c, idx) => `${idx + 1}. ${c.category}: ${formatCompactRupiah(c.revenue)} (~${formatNumber(c.units)} unit)`);
+        const text = [
+          `*RINGKASAN ANALISA TREN PRODUK (${res.period})*`,
+          `Filter: ${res.selectedCat === 'ALL' ? 'Semua Kategori' : res.selectedCat}`,
+          `Total Omzet: ${formatCompactRupiah(res.totalRev)}`,
+          `Estimasi Terjual: ~${formatNumber(res.totalUnits)} unit`,
+          `Potensi Pool Komisi: ${formatCompactRupiah(res.totalCommission)}`,
+          ``,
+          `*Peringkat Kategori:*`,
+          ...catLines
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          showBanner('Ringkasan analisa berhasil disalin.');
+        } catch (e) {
+          showBanner('Gagal menyalin otomatis.');
+        }
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        const formattedDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+        document.getElementById('printTimestamp').textContent = `Dicetak pada: ${formattedDate}`;
+        window.print();
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        if (!window.confirm('Kosongkan semua data input analisa?')) return;
+        document.getElementById('rawDataInput').value = '';
+        runAnalysis();
+        showBanner('Data analisa telah dikosongkan.');
+      });
+
+      runAnalysis();
+    });
+  </script>
+</body>
+</html>
